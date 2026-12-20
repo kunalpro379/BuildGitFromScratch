@@ -5,23 +5,7 @@ A complete, modular implementation of **Git from scratch** in pure Java 21 (zero
 ---
 
 ## Architecture
-
-```mermaid
-flowchart TD
-    CLI["git.Main (CLI Entry Point)"] --> Registry["git.commands.CommandRegistry"]
-    Registry --> Plumbing["Plumbing Commands\n(hash-object, cat-file, ls-tree,\nwrite-tree, commit-tree, update-ref, rev-parse)"]
-    Registry --> Porcelain["Porcelain Commands\n(init, add, rm, status, commit, log,\nbranch, checkout, diff, merge, tag, reset, clone, config)"]
-
-    Porcelain --> Repo["git.core.Repository\n(.git layout, HEAD, refs, config)"]
-    Plumbing --> Repo
-    Porcelain --> Index["git.index.Index\n(.git/index staging area)"]
-    Porcelain --> Diff["git.diff.DiffEngine\n(LCS unified diff)"]
-    Porcelain --> Merge["git.diff.MergeEngine\n(LCA + 3-way merge)"]
-    Porcelain --> Remote["git.remote.HttpTransport\n& PackfileParser (PACK v2 + deltas)"]
-
-    Repo --> Store["git.core.ObjectStore\n(.git/objects/xx/yyyy... zlib + SHA-1)"]
-    Store --> Objects["git.core.GitObject\n(Blob | Tree | Commit | Tag)"]
-```
+![Git Architecture Diagram](./GIT.png)
 
 ---
 
