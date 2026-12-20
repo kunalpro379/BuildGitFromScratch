@@ -5,7 +5,7 @@ A complete, modular implementation of **Git from scratch** in pure Java 21 (zero
 ---
 
 ## Architecture
-![Git Architecture Diagram](./GIT.png)
+![Git Architecture Diagram](GIT.png)
 
 ---
 
